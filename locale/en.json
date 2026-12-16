@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reply language",
+    "description": "Guides the language of assistant replies and progress updates. Set the global default and subagent coverage in Settings > Reply language. Use the language control beside the message composer for a per-conversation override. Code, code comments, commit messages, and pull request descriptions are outside its scope."
+  }
+}

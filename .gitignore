@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+*.tgz
+*.log
+.DS_Store
+coverage/
+.test-ui-bundle*.mjs
+.test-dsh/
