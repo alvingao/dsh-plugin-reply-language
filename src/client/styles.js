@@ -126,7 +126,7 @@ export const CSS = `
   padding: 10px 12px;
   border: 1px solid var(--dsw-alias-border-l1);
   border-radius: 10px;
-  background: var(--dsw-alias-bg-base);
+  background: var(--dsw-alias-bg-layer-2);
   cursor: pointer;
 }
 .rl-choice-selected {
