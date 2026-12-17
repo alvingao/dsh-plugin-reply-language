@@ -63,20 +63,25 @@ export const CSS = `
   padding: 0;
   overflow: auto;
   box-sizing: border-box;
-  border: 1px solid var(--dsw-alias-border-l2);
-  border-radius: 14px;
-  background: var(--dsw-alias-bg-overlay);
+  border: 0;
+  border-radius: var(--dsw-radius-panel);
+  background: var(--dsw-alias-bg-layer-2);
   color: var(--dsw-alias-label-primary);
+  box-shadow: var(--dsw-elevation-prominent);
   font-family: inherit;
 }
+.rl-dialog:focus {
+  outline: none;
+}
 .rl-dialog::backdrop {
-  background: color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);
+  background: var(--dsw-alias-bg-mask-1);
+  backdrop-filter: var(--dsw-mask-blur);
 }
 .rl-dialog-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: 16px;
+  padding: 22px 24px 24px;
 }
 .rl-dialog-head {
   display: flex;
@@ -87,22 +92,25 @@ export const CSS = `
 .rl-dialog-title {
   margin: 0;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 24px;
 }
 .rl-dialog-desc {
   margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 22px;
   color: var(--dsw-alias-label-secondary);
 }
 .rl-icon-button {
   flex: none;
-  width: 26px;
-  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-sm);
   background: transparent;
   color: var(--dsw-alias-label-secondary);
   font: inherit;
@@ -110,9 +118,10 @@ export const CSS = `
   line-height: 24px;
   cursor: pointer;
 }
-.rl-icon-button:hover {
-  color: var(--dsw-alias-label-primary);
-  background: var(--dsw-alias-bg-layer-2);
+@media (hover: hover) {
+  .rl-icon-button:hover:not(:disabled) {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
 }
 .rl-choices {
   display: flex;
@@ -128,6 +137,11 @@ export const CSS = `
   border-radius: 10px;
   background: var(--dsw-alias-bg-layer-2);
   cursor: pointer;
+}
+@media (hover: hover) {
+  .rl-choice:hover:not([data-disabled='true']) {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
 }
 .rl-choice-selected {
   border-color: var(--dsw-alias-brand-primary);
@@ -218,7 +232,7 @@ export const CSS = `
   cursor: pointer;
 }
 .rl-button:hover:not(:disabled) {
-  background: var(--dsw-alias-bg-layer-1);
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 .rl-button-primary {
   border-color: var(--dsw-alias-label-primary);
@@ -357,7 +371,7 @@ export const CSS = `
 }
 @media (max-width: 520px) {
   .rl-dialog-form {
-    padding: 16px;
+    padding: 18px 16px 16px;
   }
   .rl-dialog-footer {
     flex-wrap: wrap;
