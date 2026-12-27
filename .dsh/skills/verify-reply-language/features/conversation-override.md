@@ -5,7 +5,8 @@ The composer control sets a reply-language preference for one conversation. A fi
 ## Sub-features
 
 - `override-open` opens a dialog from the control beside the composer.
-- `override-fixed` saves a free-text language and shows Override.
+- `override-initial` opens the dialog with the current preference selected.
+- `override-fixed` saves a free-text language, trims it, collapses whitespace, and shows Override.
 - `override-automatic` follows the primary language of the latest user message and shows Override.
 - `override-clear` returns to the global default and shows Default.
 - `override-validate` rejects a blank fixed language, sets invalid state, and clears the error on edit.
@@ -17,7 +18,7 @@ The composer control sets a reply-language preference for one conversation. A fi
 - Use the globe control beside the message composer. Its visible badge says Default or Override.
 - Choose Use global default, Automatic, or Specific language in the dialog.
 - Enter a language name or tag for Specific language.
-- Choose Save, Cancel, Close, or press Escape.
+- Choose Save, Cancel, or Close, press Escape, or click outside the dialog. Only Save changes the preference.
 
 ## Driving it with verify.mjs
 
@@ -37,6 +38,11 @@ Preconditions:
 ## Gotchas
 
 - The Language input has role `combobox`, not `textbox`, because it has a datalist.
+- The input has `maxLength=80`. The message `Use 80 characters or fewer.` never shows. A value that bypasses the input gets the blank-language error.
+- Save trims the language and collapses runs of whitespace. Pure whitespace is blank.
+- While the global default loads, the control shows `Loading...`. Without a ready configuration it shows `Unavailable`. Wait for the language name before you assert.
+- A failed command keeps the dialog open with `The reply language did not change. Try again.` The control does not change.
+- Cancel, Close, Escape, and a backdrop click do not save. The dialog reopens from the current override.
 - The fixed-language error uses the same text as the settings error: `Enter a language name or tag.`.
 - The status `Reply language updated.` is screen-reader-only and clears after about four seconds. Assert it before reload.
 - The first-use `Get started` dialog appears after a manual reload. Use `node "$VERIFY" reload`.

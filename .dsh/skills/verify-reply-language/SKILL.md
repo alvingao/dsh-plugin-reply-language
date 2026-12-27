@@ -39,6 +39,8 @@ Run this first when the page or state looks wrong. Doctor is read-only. It check
 
 Doctor writes no file, starts no install, and does not use the token login endpoint. It exits `1` with a reason on failure.
 
+The composer check needs the conversation view. On the Plugins page the composer control is not rendered and `doctor` exits `1` with a reason. Run `node "$VERIFY" reload` to return to the conversation view, then run `doctor` again.
+
 ## Drive
 
 Use the matching file in [features](features/README.md) for exact user paths. Use accessible roles and names. `--name` matches the full accessible name. `--name-contains` matches part of it.
