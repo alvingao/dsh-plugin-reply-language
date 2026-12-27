@@ -17,7 +17,7 @@ Read [the feature map](features/README.md) before a drive.
 
 ## Launch
 
-Use the DSH shell environment for this workspace. `DSH_INSTALL_DIR` and `DSH_NODE_EXECUTABLE` must identify DSH `0.3.0-rc.3`. Do not use the unrelated `dsh` on `PATH`. Use Node.js 22 or newer. Chrome must be at the default macOS application path or `CHROME_PATH`. Put `zstd` on `PATH` to read session command events.
+Use the DSH shell environment for this workspace. `DSH_INSTALL_DIR` and `DSH_NODE_EXECUTABLE` must identify DSH `0.4.0-rc.1`. Do not use the unrelated `dsh` on `PATH`. Use Node.js 22 or newer. Chrome must be at the default macOS application path or `CHROME_PATH`. Put `zstd` on `PATH` to read session command events.
 
 ```sh
 node "$VERIFY" launch

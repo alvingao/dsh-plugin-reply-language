@@ -29,7 +29,7 @@ test('the manifest declares the Host bundle and Web client surfaces', async () =
     assert.ok(manifest.files.includes(file), file)
   }
   assert.equal(manifest.dsh.client.platform, 'web')
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.3')
+  assert.equal(manifest.engines.dsh, '^0.4.0-rc.1')
 })
 
 test('the bundle patch inserts one uniquely named Host row', async () => {

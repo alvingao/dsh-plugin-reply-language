@@ -33,5 +33,5 @@ test('the Web client bundle registers under its package name and loads with Reac
     throw new Error(`unexpected client import: ${id}`)
   })
   assert.equal(typeof client.apply, 'function')
-  assert.deepEqual([...client.inject], ['slots', 'locale', 'remote', 'remote.commands', 'configForms'])
+  assert.deepEqual([...client.inject], ['slots', 'locale', 'remote', 'remote:commands', 'configForms'])
 })

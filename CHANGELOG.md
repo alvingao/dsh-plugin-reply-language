@@ -2,6 +2,13 @@
 
 All notable changes to this project are recorded here.
 
+## [0.1.1] - 2026-12-27
+
+### Fixed
+
+- The DSH requirement now accepts 0.4.0-rc.1 and later 0.4.x builds.
+- The Web client injects `remote:commands` with the colon service key.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
