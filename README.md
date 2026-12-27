@@ -71,11 +71,11 @@ The global settings use the active DSH profile configuration. A conversation ove
 
 This directory is an installable DSH bundle. In the DSH Web interface, open **Plugins**, select **Add plugin**, and select this directory. The plugin is installed in the active DSH profile.
 
-The package declares DSH compatibility as `^0.3.0-rc.3`. Version 0.1.0 was built and checked against DSH 0.3.0-rc.3.
+The package declares DSH compatibility as `^0.4.0-rc.1`. Version 0.1.1 was built and checked against DSH 0.4.0-rc.1.
 
 ## Verification
 
-The 0.1.0 build passed the Node check suite. It was also exercised in an isolated DSH 0.3.0-rc.3 Web profile with a fresh DSH home and a separate browser profile. The checks covered English and Simplified Chinese UI copy, light and dark themes, global settings save and reload, fixed and automatic conversation overrides, clearing an override, Escape dismissal, and the installed plugin entry and detail page.
+The 0.1.1 build passed the Node check suite. The `verify-reply-language` proof also exercised the build in an isolated DSH 0.4.0-rc.1 Web profile with a fresh DSH home and a separate browser profile. The checks covered English and Simplified Chinese UI copy, light and dark themes, global settings save and reload, fixed and automatic conversation overrides, clearing an override, and Escape dismissal.
 
 The automated suite does not require a browser or a network connection. It covers core rules, Host wiring, generated bundles, server-rendered components, and DOM interactions.
 

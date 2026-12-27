@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-reply-language",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Guide the reply language of DeepSeek Harness agents, with a global default and per-conversation overrides.",
   "type": "module",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "check": "node scripts/build.mjs && node --test test/*.test.js && node --check dist/index.js && node --check dist/client.js"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

@@ -19,7 +19,7 @@ import { CSS } from './styles.js'
 const ENTRY_ID = 'reply-language'
 const SETTINGS_SECTION_ID = 'reply-language'
 
-export const inject = ['slots', 'locale', 'remote', 'remote.commands', 'configForms']
+export const inject = ['slots', 'locale', 'remote', 'remote:commands', 'configForms']
 
 function useFormSnapshot(form) {
   const subscribe = useCallback(listener => form.subscribe(listener), [form])

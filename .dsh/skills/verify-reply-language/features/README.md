@@ -5,7 +5,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 ## Baseline preconditions
 
 - Run from the repository root with `VERIFY="$PWD/.dsh/skills/verify-reply-language/scripts/verify.mjs"`.
-- Use the DSH shell environment: `DSH_INSTALL_DIR` and `DSH_NODE_EXECUTABLE` must point to DSH `0.3.0-rc.3`.
+- Use the DSH shell environment: `DSH_INSTALL_DIR` and `DSH_NODE_EXECUTABLE` must point to DSH `0.4.0-rc.1`.
 - Run `node "$VERIFY" launch` for a fresh disposable run. Run `node "$VERIFY" doctor` and require exit code `0`.
 - The baseline is a fresh DSH home, the `Default workspace`, English UI, light theme, global default `Automatic`, and `Include subagents` enabled. The conversation has no override.
 - No provider account is configured. Do not sign in or send a message. The first-use `Get started` dialog appears after reload; `node "$VERIFY" reload` closes it.
