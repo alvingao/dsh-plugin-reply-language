@@ -5,10 +5,10 @@ Reply language adds advisory guidance to the model system prompt for each model 
 ## Sub-features
 
 - `guidance-fixed` asks the model to use the saved fixed language for prose.
-- `guidance-automatic` asks the model to use the primary language of the latest user message.
+- `guidance-automatic` asks the model to use the primary language of the latest user message, or the previous reply's language when that message has no clear primary language.
 - `guidance-one-off` lets an explicit request in the current message win for that reply.
-- `guidance-scope` keeps code, technical text, reasoning, and tool arguments outside the preference.
-- `guidance-subagents` applies the nearest conversation preference when subagent inclusion is on; inclusion off gives subagents no guidance.
+- `guidance-scope` keeps code, technical text, reasoning, and tool arguments outside the preference, and asks to keep technical terms accurate.
+- `guidance-subagents` uses the subagent's own override first, then the nearest ancestor override, then the global default when subagent inclusion is on; inclusion off gives subagents no guidance.
 
 ## How to get to it (user POV)
 

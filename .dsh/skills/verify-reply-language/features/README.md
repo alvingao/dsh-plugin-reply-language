@@ -21,6 +21,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 - Use `inspect` after a save. Compare the saved profile fields and the successful session command events with the UI.
 - Do not type the internal `/reply-language` command. The composer control calls it. The Web client hides its command rows.
 - Use a new `launch` for a new baseline. Do not reuse a run after cleanup.
+- `doctor` needs the conversation view. The Plugins view does not render the composer control. Run `node "$VERIFY" reload` before `doctor` from that view.
 
 ## Cross-cutting UI matrix
 
@@ -62,6 +63,8 @@ node "$VERIFY" click --role button --name "Reply language"
 
 The `proof` command runs all four language/theme combinations.
 
+The labels `Account menu`, `Settings`, `General`, `English`, `Dark`, `账号菜单`, `设置`, `通用设置`, `中文`, `深色`, and `浅色` belong to the DSH Web host. This plugin does not define them. They were confirmed on DSH `0.4.0-rc.1`. Check them again after a DSH upgrade.
+
 ## Proof and skip reporting
 
 - Record the feature ID, entry point, run ID, and artifacts with every report.
@@ -80,3 +83,4 @@ Each feature file starts with an H1 title and one paragraph. It then uses exactl
 - [Global reply-language settings](global-settings.md) covers the default mode, fixed language, include-subagent switch, validation, discard, and reload persistence.
 - [Conversation override](conversation-override.md) covers fixed, Automatic, clearing, validation, Escape, persistence, and session evidence.
 - [Model guidance](model-guidance.md) covers prompt rules, scope limits, and live checks blocked by the missing provider.
+- [Plugin details](plugin-details.md) covers the localized bundle title, description, version, status, tabs, and the inline settings route.

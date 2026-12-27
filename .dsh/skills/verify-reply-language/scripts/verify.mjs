@@ -1305,6 +1305,7 @@ async function commandDoctor(flags) {
       return {
         title: document.title,
         origin: location.origin,
+        href: location.href,
         chip: Boolean(chip && rect.width > 0 && rect.height > 0),
         chipLabel: chip?.getAttribute('aria-label') ?? null,
         dialogs: [...document.querySelectorAll('[role=dialog]')].filter(el => el.getBoundingClientRect().width > 0).length,
@@ -1321,7 +1322,9 @@ async function commandDoctor(flags) {
   if (pageState.authStatus !== 200 || !pageState.authShell) {
     fail('The existing browser session is not authenticated to this run')
   }
-  if (!pageState.chip) fail('Reply language composer control is not visible. Reload or launch a fresh run.')
+  if (!pageState.chip) {
+    fail(`Reply language composer control is not visible on ${pageState.href}. The control renders only on the conversation view. On the Plugins page, run reload to return to the conversation view, then run doctor again. Otherwise reload or launch a fresh run.`)
+  }
   checks.browserPage = pageState.chipLabel ?? 'visible .rl-chip'
   checks.browserAuth = 'existing session GET / returns 200'
 
@@ -1861,6 +1864,49 @@ async function commandProof(flags) {
       zhLight: zhLightMeta.background,
     })
 
+    await run('reload after both global fields changed', ['reload'])
+    await run('expect French global default after both-field reload', ['expect-aria', '--role', 'button', '--name-contains', 'Reply language: French (global default)'])
+    await run('open Settings after both-field reload', ['click', '--role', 'button', '--name', 'Account menu'])
+    await run('choose Settings after both-field reload', ['click', '--role', 'menuitem', '--name', 'Settings'])
+    await run('open Reply language after both-field reload', ['click', '--role', 'button', '--name', 'Reply language'])
+    await run('snapshot settings after both-field reload', ['snapshot', '--name', '21-settings-reload-both'])
+    await run('screenshot settings after both-field reload', ['screenshot', '--name', '21-settings-reload-both'])
+    const reloadBothAria = await evidenceJson('21-settings-reload-both.aria.json')
+    const reloadBothFixed = reloadBothAria.find(item => item.role === 'radio' && item.name === 'Specific language')
+    const reloadBothLanguage = reloadBothAria.find(item => item.role === 'combobox' && item.name === 'Language')
+    const reloadBothSubagents = reloadBothAria.find(item => item.role === 'checkbox' && item.name.includes('Include subagents'))
+    const reloadBothSave = reloadBothAria.find(item => item.role === 'button' && item.name === 'Save')
+    if (String(reloadBothFixed?.checked) !== 'true' || reloadBothLanguage?.value !== 'French') {
+      fail(`Specific language and French did not survive reload: ${JSON.stringify([reloadBothFixed, reloadBothLanguage])}`)
+    }
+    if (String(reloadBothSubagents?.checked) !== 'false' || String(reloadBothSave?.disabled) !== 'true') {
+      fail(`Include subagents or Save state did not survive reload: ${JSON.stringify([reloadBothSubagents, reloadBothSave])}`)
+    }
+    check('both global fields survive a reload', {
+      fixedChecked: reloadBothFixed.checked,
+      language: reloadBothLanguage.value,
+      includeSubagents: reloadBothSubagents.checked,
+      saveDisabled: reloadBothSave.disabled,
+    })
+
+    await run('select Automatic global default', ['click', '--role', 'radio', '--name', 'Automatic'])
+    await run('save Automatic global default', ['click', '--role', 'button', '--name', 'Save'])
+    await run('expect Automatic save status', ['expect-text', '--text', 'Saved.'])
+    await run('snapshot Automatic global default', ['snapshot', '--name', '22-settings-automatic'])
+    const automaticAria = await evidenceJson('22-settings-automatic.aria.json')
+    if (automaticAria.some(item => item.role === 'combobox' && item.name === 'Language')) {
+      fail('Automatic settings still shows the Language input')
+    }
+    const automaticSettings = await inspect()
+    await saveInspect('state-after-automatic.json', automaticSettings)
+    if (automaticSettings.settings.defaultLanguage !== '' || automaticSettings.settings.includeSubagents !== false) {
+      fail(`Unexpected settings after Automatic save: ${JSON.stringify(automaticSettings.settings)}`)
+    }
+    await run('close Settings after Automatic save', ['press', '--key', 'Escape'])
+    await run('expect Automatic global default chip', ['expect-aria', '--role', 'button', '--name-contains', 'Reply language: Automatic (global default)'])
+    await run('snapshot home Automatic global default', ['snapshot', '--name', '23-home-automatic-default'])
+    check('Automatic global default saves without a Language input and updates the composer control', automaticSettings.settings)
+
     summary.ok = true
   } catch (error) {
     failure = error
@@ -1933,7 +1979,7 @@ function printHelp() {
   node .dsh/skills/verify-reply-language/scripts/verify.mjs screenshot --name <name> [--run <id>]
   node .dsh/skills/verify-reply-language/scripts/verify.mjs snapshot --name <name> [--run <id>]
   node .dsh/skills/verify-reply-language/scripts/verify.mjs click --role <role> (--name <name> | --name-contains <text>) [--run <id>]
-  node .dsh/skills/verify-reply-language/scripts/verify.mjs fill --role textbox --name <name> --value <text> [--run <id>]
+  node .dsh/skills/verify-reply-language/scripts/verify.mjs fill --role combobox --name <name> --value <text> [--run <id>]
   node .dsh/skills/verify-reply-language/scripts/verify.mjs press --key <key> [--run <id>]
   node .dsh/skills/verify-reply-language/scripts/verify.mjs expect-text --text <text> [--not] [--run <id>]
   node .dsh/skills/verify-reply-language/scripts/verify.mjs expect-aria --role <role> (--name <name> | --name-contains <text>) [--not] [--run <id>]
